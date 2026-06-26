@@ -2,6 +2,27 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permessi di rete (nessuno: l'app è completamente offline) -->
+
+    <!-- Notifiche (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- AlarmManager esatti (Android 12+) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:ignore="ProtectedPermissions"/>
+
+    <!-- Fotocamera (context-aware: abilitata solo se presente) -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"/>
+
+    <!-- Vibrazione per le notifiche -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <!-- Avvio all'accensione del dispositivo (per ripristinare l'allarme) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
     <application
         android:name=".app.SplitHomeApplication"
         android:allowBackup="true"
@@ -13,17 +34,36 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SplitHome">
 
+        <!-- Activity principale -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.SplitHome"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-    </application>
 
+        <activity
+            android:name=".ReceiptScannerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"/>
+
+        <!-- BroadcastReceiver per le notifiche delle faccende -->
+        <receiver
+            android:name=".app.notification.TaskReminderReceiver"
+            android:exported="false"/>
+
+        <!-- BroadcastReceiver per ripristinare l'allarme dopo il riavvio -->
+        <receiver
+            android:name=".app.notification.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+
+    </application>
 </manifest>

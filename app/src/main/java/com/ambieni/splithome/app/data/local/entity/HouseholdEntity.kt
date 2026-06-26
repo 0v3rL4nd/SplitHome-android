@@ -7,6 +7,6 @@ import androidx.room.PrimaryKey
 data class HouseholdEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val name: String,         // Es. "Casa Studenti 42"
-    val inviteCode: String    // Es. "X7B9-QW21" per far unire altri
+    val name: String,         // Es. "Casa Studenti Via Roma"
+    val inviteCode: String    // Codice univoco per far unire altri coinquilini
 )

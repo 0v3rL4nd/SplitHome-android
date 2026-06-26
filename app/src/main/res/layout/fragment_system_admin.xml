@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pannello Amministrazione Globale"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- UTENTI -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="UTENTI NEL SISTEMA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#757575"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_all_users"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- CASE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CASE NEL SISTEMA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#757575"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_all_households"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- FACCENDE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FACCENDE NEL SISTEMA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#757575"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_all_tasks"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- SPESE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SPESE NEL SISTEMA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#757575"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_all_expenses"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- MESSAGGI -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MESSAGGI NEL SISTEMA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#757575"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_all_messages"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

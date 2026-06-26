@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/login_fragment">
+
+    <!-- ===== AUTH ===== -->
+    <fragment
+        android:id="@+id/login_fragment"
+        android:name="com.ambieni.splithome.app.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/register_fragment"/>
+        <action
+            android:id="@+id/action_login_to_my_households"
+            app:destination="@id/my_households_fragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/register_fragment"
+        android:name="com.ambieni.splithome.app.ui.auth.RegisterFragment"
+        android:label="Registrazione"
+        tools:layout="@layout/fragment_register"/>
+
+    <!-- ===== HOUSEHOLD SETUP ===== -->
+    <!-- Raggiungibile sia dal login (prima volta) che dalla dashboard (aggiungi casa) -->
+    <fragment
+        android:id="@+id/household_setup_fragment"
+        android:name="com.ambieni.splithome.app.ui.household.HouseholdSetupFragment"
+        android:label="La tua Casa"
+        tools:layout="@layout/fragment_household_setup">
+        <action
+            android:id="@+id/action_setup_to_tasks"
+            app:destination="@id/tasks_fragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ===== DASHBOARD ===== -->
+    <fragment
+        android:id="@+id/tasks_fragment"
+        android:name="com.ambieni.splithome.app.ui.tasks.TasksFragment"
+        android:label="Faccende"
+        tools:layout="@layout/fragment_task">
+        <action
+            android:id="@+id/action_tasks_to_addTask"
+            app:destination="@id/add_task_fragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/add_task_fragment"
+        android:name="com.ambieni.splithome.app.ui.tasks.AddTaskFragment"
+        android:label="Aggiungi Faccenda"
+        tools:layout="@layout/fragment_add_task"/>
+
+    <!-- ===== SPESE ===== -->
+    <fragment
+        android:id="@+id/expenses_fragment"
+        android:name="com.ambieni.splithome.app.ui.debts.ExpensesFragment"
+        android:label="Spese"
+        tools:layout="@layout/fragment_expenses"/>
+
+    <!-- ===== BILANCIO ===== -->
+    <fragment
+        android:id="@+id/balance_fragment"
+        android:name="com.ambieni.splithome.app.ui.debts.BalanceFragment"
+        android:label="Bilancio"
+        tools:layout="@layout/fragment_balance"/>
+
+    <!-- ===== BACHECA ===== -->
+    <fragment
+        android:id="@+id/fridge_fragment"
+        android:name="com.ambieni.splithome.app.ui.fridge.FridgeFragment"
+        android:label="Bacheca"
+        tools:layout="@layout/fragment_fridge"/>
+
+    <!-- ===== GESTIONE CASE ===== -->
+    <fragment
+        android:id="@+id/my_households_fragment"
+        android:name="com.ambieni.splithome.app.ui.household.MyHouseholdsFragment"
+        android:label="Le mie case"
+        tools:layout="@layout/fragment_my_households">
+        <action
+            android:id="@+id/action_my_households_to_dashboard"
+            app:destination="@id/household_dashboard_fragment"/>
+        <action
+            android:id="@+id/action_my_households_to_setup"
+            app:destination="@id/household_setup_fragment"/>
+        <action
+            android:id="@+id/action_my_households_to_tasks"
+            app:destination="@id/tasks_fragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/household_dashboard_fragment"
+        android:name="com.ambieni.splithome.app.ui.household.HouseholdDashboardFragment"
+        android:label="Pannello Casa"
+        tools:layout="@layout/fragment_household_dashboard">
+        <argument
+            android:name="householdId"
+            app:argType="long"
+            android:defaultValue="-1L"/>
+        <action
+            android:id="@+id/action_dashboard_to_my_households"
+            app:destination="@id/my_households_fragment"
+            app:popUpTo="@id/my_households_fragment"
+            app:popUpToInclusive="false"/>
+        <action
+            android:id="@+id/action_dashboard_to_setup"
+            app:destination="@id/household_setup_fragment"/>
+    </fragment>
+
+    <!-- ===== PROFILO ===== -->
+    <fragment
+        android:id="@+id/profile_fragment"
+        android:name="com.ambieni.splithome.app.ui.profile.ProfileFragment"
+        android:label="Profilo"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/login_fragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ===== AMMINISTRAZIONE DI SISTEMA ===== -->
+    <fragment
+        android:id="@+id/system_admin_fragment"
+        android:name="com.ambieni.splithome.app.ui.admin.SystemAdminFragment"
+        android:label="Pannello Globale"
+        tools:layout="@layout/fragment_system_admin"/>
+
+</navigation>

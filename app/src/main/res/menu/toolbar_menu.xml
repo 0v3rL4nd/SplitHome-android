@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_switch_house"
+        android:title="Cambia casa"
+        android:icon="@android:drawable/ic_menu_manage"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_profile"
+        android:title="Profilo"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/action_admin_panel"
+        android:title="Pannello Admin"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:visible="false"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/action_logout"
+        android:title="Logout"
+        android:icon="@android:drawable/ic_lock_power_off"
+        app:showAsAction="never"/>
+
+</menu>

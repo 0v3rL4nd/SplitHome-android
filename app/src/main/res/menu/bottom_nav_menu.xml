@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
         android:id="@+id/tasks_fragment"
         android:icon="@android:drawable/ic_menu_agenda"
-        android:title="Faccende" />
+        android:title="Faccende"/>
+
     <item
-        android:id="@+id/finance_fragment"
+        android:id="@+id/expenses_fragment"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="Spese"/>
+
+    <item
+        android:id="@+id/balance_fragment"
         android:icon="@android:drawable/ic_menu_compass"
-        android:title="Spese" />
+        android:title="Bilancio"/>
+
     <item
         android:id="@+id/fridge_fragment"
         android:icon="@android:drawable/ic_menu_send"
-        android:title="Bacheca" />
+        android:title="Bacheca"/>
+
 </menu>

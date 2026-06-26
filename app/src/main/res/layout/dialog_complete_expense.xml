@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Nome spesa (read-only, per contesto) -->
+    <TextView
+        android:id="@+id/text_expense_name_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/text_expense_participants"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Importo totale -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Totale speso (€)"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        android:layout_marginBottom="6dp"/>
+
+    <EditText
+        android:id="@+id/edit_total_price"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Es. 24.50"
+        android:inputType="numberDecimal"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Nota scontrino (facoltativa) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Note scontrino (facoltativo)"
+            android:textSize="13sp"
+            android:textColor="#757575"/>
+
+        <!-- Pulsante fotocamera — visibile solo se la camera è disponibile -->
+        <ImageButton
+            android:id="@+id/btn_scan_receipt"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Scansiona scontrino"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/edit_receipt_note"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:hint="Descrizione o dettagli scontrino..."
+        android:inputType="textMultiLine"
+        android:gravity="top"
+        android:padding="8dp"/>
+
+</LinearLayout>
