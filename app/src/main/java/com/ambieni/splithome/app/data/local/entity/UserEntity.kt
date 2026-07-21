@@ -1,6 +1,8 @@
 package com.ambieni.splithome.app.data.local.entity
 
-import androidx.room.*
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 
 @Entity(tableName = "users")
 data class UserEntity(
@@ -9,8 +11,7 @@ data class UserEntity(
     val username: String,
     val firstName: String,
     val lastName: String,
-    val role: String, // Es: "ROLE_USER", "ROLE_GRADMIN"
     val password: String,
-    val householdId: Long? = null
+    @ColumnInfo(name = "role")
+    val role: String = "USER" // ROLE_USER, ROLE_GRADMIN, ROLE_ADMIN
 )
-

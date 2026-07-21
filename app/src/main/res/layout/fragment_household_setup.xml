@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="32dp"
+    android:gravity="center"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="La tua Casa"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#1976D2"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Crea una nuova abitazione o unisciti a una esistente"
+        android:textSize="14sp"
+        android:textColor="#757575"
+        android:gravity="center"
+        android:layout_marginBottom="40dp"/>
+
+    <!-- SEZIONE CREA CASA -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CREA UNA NUOVA CASA"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#9E9E9E"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/edit_house_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nome della casa (es. Casa Studenti)"
+        android:inputType="text"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btn_create_house"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Crea Casa"
+        android:layout_marginBottom="32dp"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E0E0"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- SEZIONE UNISCITI -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="UNISCITI A UNA CASA ESISTENTE"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#9E9E9E"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText
+        android:id="@+id/edit_invite_code"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Inserisci il codice di invito"
+        android:inputType="textCapCharacters"
+        android:letterSpacing="0.2"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btn_join_house"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Unisciti"/>
+
+</LinearLayout>

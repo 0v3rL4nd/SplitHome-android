@@ -1,41 +1,57 @@
 package com.ambieni.splithome.app.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambieni.splithome.app.data.local.entity.FridgeMessageEntity
 import com.ambieni.splithome.app.data.local.entity.detail.MessageWithAuthor
 import com.ambieni.splithome.app.data.repository.FridgeMessageRepository
+import com.ambieni.splithome.app.notification.PushNotificationSim
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class FridgeMessageViewModel(private val repository: FridgeMessageRepository, userVM: UserViewModel) : ViewModel() {
+@OptIn(ExperimentalCoroutinesApi::class)
+class FridgeMessageViewModel(
+    private val repository: FridgeMessageRepository,
+    private val userViewModel: UserViewModel
+) : ViewModel() {
 
-    // Flusso reattivo pronto da mostrare nella RecyclerView (Lista) di Android
-    val fridgeMessages: StateFlow<List<MessageWithAuthor>> = repository.allMessagesWithAuthor
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+    // Messaggi reattivi filtrati per la casa attiva
+    val fridgeMessages: StateFlow<List<MessageWithAuthor>> = userViewModel.activeHouseholdId
+        .filterNotNull()
+        .flatMapLatest { tenantId ->
+            repository.getMessagesByHousehold(tenantId)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    // Funzione per scrivere un nuovo post-it (Come quello di Windom Earle!)
-    fun postNewMessage(content: String, authorId: Long) {
-        // Obbligatorio usare Dispatchers.IO perché facciamo una INSERT nel database Room
+    fun postNewMessage(content: String, context: Context) {
+        val user = userViewModel.loggedInUser.value ?: return
+        val householdId = userViewModel.activeHouseholdId.value ?: return
+
         viewModelScope.launch(Dispatchers.IO) {
             val newMessage = FridgeMessageEntity(
                 content = content,
-                authorId = authorId,
+                authorId = user.id,
                 timestamp = System.currentTimeMillis(),
-                householdId = 1L // TODO: Recuperare l'ID reale della casa dell'utente
+                householdId = householdId
             )
             repository.postMessage(newMessage)
+            
+            // Simula invio notifica push agli altri membri
+            PushNotificationSim.sendRealTimeNotification(
+                context,
+                "Nuovo messaggio in bacheca",
+                "${user.firstName} ha scritto: $content"
+            )
         }
     }
 
-    // Se un utente vuole cancellare un suo vecchio messaggio
     fun deleteMessage(messageEntity: FridgeMessageEntity) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteMessage(messageEntity)

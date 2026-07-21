@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cosa devi comprare?"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        android:layout_marginBottom="6dp"/>
+
+    <EditText
+        android:id="@+id/edit_item_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Es. Spesa al supermercato"
+        android:inputType="textCapSentences"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dividi con:"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Checkbox coinquilini popolate dal codice -->
+    <LinearLayout
+        android:id="@+id/container_participants"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"/>
+
+</LinearLayout>

@@ -12,7 +12,11 @@ class UserRepository(private val userDao: UserDao) {
         return userDao.login(username, pass)
     }
 
-    // Estrae solo i membri della casa selezionata!
+    suspend fun getUserById(id: Long): UserEntity? {
+        return userDao.getUserById(id)
+    }
+
+    // Estrae solo i membri della casa selezionata
     fun getUsersByHousehold(tenantId: Long): Flow<List<UserEntity>> {
         return userDao.getUsersByHousehold(tenantId)
     }

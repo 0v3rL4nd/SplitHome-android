@@ -15,6 +15,14 @@ class TaskRepository(private val taskDao: TaskDao) {
         return taskDao.getHistoryTasksWithUsers(tenantId)
     }
 
+    fun getPendingTasksForUser(userId: Long): Flow<List<TaskDetail>> {
+        return taskDao.getPendingTasksForUser(userId)
+    }
+
+    fun getAllGlobalTasks(): Flow<List<TaskDetail>> {
+        return taskDao.getAllGlobalTasksWithDetails()
+    }
+
     suspend fun addTask(task: TaskEntity): Long {
         return taskDao.insertTask(task)
     }

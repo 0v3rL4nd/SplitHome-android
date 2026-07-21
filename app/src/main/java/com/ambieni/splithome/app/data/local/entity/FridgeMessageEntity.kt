@@ -1,25 +1,23 @@
 package com.ambieni.splithome.app.data.local.entity
 
-
-import androidx.room.*
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "fridge_messages",
     foreignKeys = [
-        ForeignKey(
-            entity = UserEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["authorId"],
-            onDelete = ForeignKey.CASCADE
-        )
+        ForeignKey(entity = HouseholdEntity::class, parentColumns = ["id"], childColumns = ["householdId"], onDelete = ForeignKey.CASCADE),
+        ForeignKey(entity = UserEntity::class, parentColumns = ["id"], childColumns = ["authorId"], onDelete = ForeignKey.CASCADE)
     ],
-    indices = [Index(value = ["authorId"])]
+    indices = [Index("householdId"), Index("authorId")]
 )
 data class FridgeMessageEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
+    val householdId: Long, // IL FILTRO MULTI-TENANT
     val content: String,
     val authorId: Long,
-    val timestamp: Long = System.currentTimeMillis(), // Ordine cronologico dei post-it
-    val householdId: Long
+    val timestamp: Long = System.currentTimeMillis()
 )

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
+
+    <!-- Avatar iniziale -->
+    <TextView
+        android:id="@+id/text_avatar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:background="@drawable/bg_avatar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:text="D"/>
+
+    <!-- Nome -->
+    <TextView
+        android:id="@+id/text_member_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:textSize="15sp"
+        android:textColor="#212121"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/text_avatar"
+        app:layout_constraintEnd_toStartOf="@id/text_member_role"
+        app:layout_constraintTop_toTopOf="@id/text_avatar"
+        tools:text="Dale Cooper"/>
+
+    <!-- Username -->
+    <TextView
+        android:id="@+id/text_member_username"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        app:layout_constraintStart_toEndOf="@id/text_avatar"
+        app:layout_constraintEnd_toStartOf="@id/text_member_role"
+        app:layout_constraintTop_toBottomOf="@id/text_member_name"
+        tools:text="@DaleCooper"/>
+
+    <!-- Badge ruolo -->
+    <TextView
+        android:id="@+id/text_member_role"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="3dp"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:background="@drawable/bg_role_badge"
+        app:layout_constraintEnd_toStartOf="@id/btn_remove_member"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:text="Admin"/>
+
+    <!-- Pulsante promuovi/revoca (visibile solo al capo) -->
+    <ImageButton
+        android:id="@+id/btn_promote_member"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="8dp"
+        android:src="@android:drawable/ic_menu_add"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Gestisci ruolo"
+        app:tint="#4CAF50"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@id/btn_remove_member"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- Pulsante rimuovi (visibile solo al capo) -->
+    <ImageButton
+        android:id="@+id/btn_remove_member"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Rimuovi membro"
+        android:tint="#9E9E9E"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

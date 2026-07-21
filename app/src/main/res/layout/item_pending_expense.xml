@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Icona "da completare" -->
+        <TextView
+            android:id="@+id/text_pending_icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:text="🛒"
+            android:textSize="20sp"
+            android:background="@drawable/bg_avatar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <!-- Nome voce -->
+        <TextView
+            android:id="@+id/text_pending_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintStart_toEndOf="@id/text_pending_icon"
+            app:layout_constraintEnd_toStartOf="@id/btn_complete_expense"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- Chi partecipa -->
+        <TextView
+            android:id="@+id/text_pending_participants"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:textSize="13sp"
+            android:textColor="#757575"
+            android:ellipsize="end"
+            android:maxLines="2"
+            app:layout_constraintStart_toEndOf="@id/text_pending_icon"
+            app:layout_constraintEnd_toStartOf="@id/btn_complete_expense"
+            app:layout_constraintTop_toBottomOf="@id/text_pending_name"/>
+
+        <!-- Data creazione -->
+        <TextView
+            android:id="@+id/text_pending_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:textSize="11sp"
+            android:textColor="#BDBDBD"
+            app:layout_constraintStart_toEndOf="@id/text_pending_icon"
+            app:layout_constraintEnd_toStartOf="@id/btn_complete_expense"
+            app:layout_constraintTop_toBottomOf="@id/text_pending_participants"/>
+
+        <!-- Pulsante "Inserisci prezzo" -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_complete_expense"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Completa"
+            android:textColor="?attr/colorPrimary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

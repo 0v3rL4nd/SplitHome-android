@@ -24,7 +24,8 @@ class HistoryTaskAdapter : ListAdapter<TaskDetail, HistoryTaskAdapter.ViewHolder
         holder.title.text = item.task.title
         // Effetto testo barrato tipico delle To-Do list completate!
         holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-        holder.completedBy.text = item.assignedUserName
+        // Mostriamo chi l'ha effettivamente risolta
+        holder.completedBy.text = item.completedByUserName ?: item.assignedUserName
     }
 }
 
